@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block page_css %}<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">{% endblock %}
+{% block content %}
+<div class="dash-shell">
+  <header class="dash-header">
+    <div><div class="dash-kicker">AI SMART CLASSROOM ENERGY OPTIMIZER / ENERGY INTELLIGENCE</div><h1>Good day, {{ name }} <span class="wave">✦</span></h1><p>Monitor classrooms, environment and connected appliances in real time.</p></div>
+    <div class="system-chip"><span class="pulse-dot"></span> SYSTEM MONITORING <small>· 5 SEC REFRESH</small></div>
+  </header>
+  <nav class="dashboard-tabs" aria-label="Dashboard sections">
+    <button class="dashboard-tab active" data-target="overview">Overview</button>
+    <button class="dashboard-tab" data-target="classrooms">Classrooms</button>
+    <button class="dashboard-tab" data-target="sensors">Sensor Monitoring</button>
+    <button class="dashboard-tab" data-target="analytics">Energy Analytics</button>
+    <button class="dashboard-tab" data-target="alerts">Notifications & Alerts</button>
+  </nav>
+
+  <!-- CAMPUS LOCATION -->
+<section class="dash-section campus-location" data-dashboard-view="overview">
+    <div class="section-title">
+        <div>
+            <span class="section-tag">CAMPUS LOCATION</span>
+            <h2>Government Engineering College, Kushalnagar</h2>
+            <p>Main campus – Kushalnagar, Karnataka</p>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Government+Engineering+College+Kushalnagar"
+           target="_blank" class="location-btn">
+            📍 View College Location
+        </a>
+    </div>
+</section>
+
+<!-- CLASSROOM MANAGEMENT -->
+<section class="dash-section" id="manage-classrooms" data-dashboard-view="classrooms">
+
+    <div class="section-title">
+        <div>
+            <span class="section-tag">CLASSROOM MANAGEMENT</span>
+            <h2>Manage Classrooms</h2>
+            <p>Add classrooms, upload photos and search registered rooms.</p>
+        </div>
+
+        <button class="add-room-btn" onclick="openRoomForm()">
+            + Add Classroom
+        </button>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="room-search">
+        <input
+            type="search"
+            id="roomSearch"
+            placeholder="🔍 Search classroom name or room number..."
+            oninput="searchRooms()">
+    </div>
+
+    <!-- ADD CLASSROOM FORM -->
+    <div class="room-form" id="roomForm" style="display:none;">
+
+        <h3>Register New Classroom</h3>
+
+        <form id="addRoomForm" enctype="multipart/form-data">
+
+            <div class="form-grid">
+
+                <input type="text"
+                       name="room_name"
+                       placeholder="Classroom name"
+                       required>
+
+                <input type="text"
+                       name="room_number"
+                       placeholder="Room number"
+                       required>
+
+                <input type="text"
+                       name="building"
+                       placeholder="Building / Block"
+                       required>
+
+                <input type="number"
+                       name="capacity"
+                       placeholder="Classroom capacity"
+                       min="1"
+                       required>
+
+                <input type="text"
+                       name="location"
+                       placeholder="Classroom location">
+
+                <div class="photo-upload">
+                    <label for="roomPhoto">Upload Classroom Photo</label>
+
+                    <input type="file"
+                           id="roomPhoto"
+                           name="room_photo"
+                           accept="image/*"
+                           onchange="previewRoomPhoto(event)">
+
+                    <img id="roomPhotoPreview"
+                         src=""
+                         alt="Classroom preview"
+                         style="display:none;">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="save-room-btn">
+                    Save Classroom
+                </button>
+
+                <button type="button"
+                        class="cancel-room-btn"
+                        onclick="closeRoomForm()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- REGISTERED CLASSROOMS -->
+    <div id="classroomCards" class="classroom-cards">
+        <p>Loading classrooms...</p>
+    </div>
+
+</section>
+
+  <section class="metric-grid" data-dashboard-view="overview">
+    <article class="metric-card metric-blue"><div class="metric-icon">▦</div><span>Total classrooms</span><strong id="roomsCount">—</strong><small>Registered learning spaces</small></article>
+    <article class="metric-card metric-green"><div class="metric-icon">◉</div><span>Occupied now</span><strong id="occupied">—</strong><small>Based on PIR motion sensors</small></article>
+    <article class="metric-card metric-violet"><div class="metric-icon">ϟ</div><span>Energy today</span><strong id="energyToday">—</strong><small>Recorded energy consumption</small></article>
+    <article class="metric-card metric-orange"><div class="metric-icon">⌁</div><span>Active sensors</span><strong id="activeSensors">—</strong><small>Recent device telemetry</small></article>
+  </section>
+
+  <section class="dash-section" id="sensors" data-dashboard-view="sensors">
+    <div class="section-title"><div><span class="section-tag">CONNECTED HARDWARE</span><h2>Classroom sensor network</h2><p>Latest available readings from each registered room.</p></div><span class="live-badge"><i></i> LIVE DATA</span></div>
+    <div class="sensor-tiles">
+      <article class="sensor-tile"><div class="sensor-art esp-art">ESP</div><div><b>ESP32 Controller</b><span>Wi-Fi microcontroller</span><strong id="espStatus">Waiting for data</strong></div></article>
+      <article class="sensor-tile"><div class="sensor-art pir-art">◉</div><div><b>PIR Motion</b><span>Occupancy detection</span><strong id="motionSummary">—</strong></div></article>
+      <article class="sensor-tile"><div class="sensor-art dht-art">°C</div><div><b>DHT11 Sensor</b><span>Temperature & humidity</span><strong id="environmentSummary">—</strong></div></article>
+      <article class="sensor-tile"><div class="sensor-art ldr-art">☼</div><div><b>LDR Sensor</b><span>Ambient light level</span><strong id="ldrSummary">—</strong></div></article>
+      <article class="sensor-tile"><div class="sensor-art ina-art">ϟ</div><div><b>INA219 Monitor</b><span>Voltage, current & power</span><strong id="powerSummary">—</strong></div></article>
+      <article class="sensor-tile"><div class="sensor-art relay-art">⇄</div><div><b>Relay Module</b><span>Fan and light outputs</span><strong id="relaySummary">—</strong></div></article>
+    </div>
+  </section>
+
+  <section class="dash-section" id="classroom-controls" data-dashboard-view="classrooms">
+    <div class="section-title"><div><span class="section-tag">ROOM MANAGEMENT</span><h2>Classroom status & controls</h2><p>Switches save the requested appliance state to the application database.</p></div></div>
+    <div class="table-frame"><table class="room-table"><thead><tr><th>Classroom</th><th>Motion</th><th>Temperature</th><th>Humidity</th><th>Light level</th><th>Power</th><th>Light switch</th><th>Fan switch</th></tr></thead><tbody id="sensorRows"><tr><td colspan="8" class="empty-state">Loading classroom telemetry…</td></tr></tbody></table></div>
+    <p class="hardware-note">Note: appliance switch states are stored in the database. Physical fan/light operation requires a secured ESP32 relay command channel.</p>
+  </section>
+
+  <section class="chart-grid" id="energy" data-dashboard-view="analytics">
+    <article class="dash-section chart-panel"><div class="section-title"><div><span class="section-tag">ENERGY PERFORMANCE</span><h2>Power consumption</h2></div><span class="chart-unit">WATTS</span></div><canvas id="powerChart" height="130"></canvas></article>
+    <article class="dash-section chart-panel"><div class="section-title"><div><span class="section-tag">ROOM ENVIRONMENT</span><h2>Temperature by classroom</h2></div><span class="chart-unit">°C</span></div><canvas id="tempChart" height="130"></canvas></article>
+  </section>
+
+  <section class="dash-section" id="alerts" data-dashboard-view="alerts"><div class="section-title"><div><span class="section-tag">AUTOMATED RULES</span><h2>Energy wastage alerts</h2><p>Rooms where appliances may be running without occupancy.</p></div></div><div id="alertsList" class="alert-list">No alerts yet.</div></section>
+  <footer class="dash-footer">AI SMART CLASSROOM ENERGY OPTIMIZER <span>·</span> Smart campus energy platform</footer>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='dashboard.js') }}"></script>{% endblock %}

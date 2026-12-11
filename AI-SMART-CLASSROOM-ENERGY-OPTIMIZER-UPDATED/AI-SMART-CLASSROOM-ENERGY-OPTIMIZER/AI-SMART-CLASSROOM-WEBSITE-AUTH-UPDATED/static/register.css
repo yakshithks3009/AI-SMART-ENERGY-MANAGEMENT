@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+.authmain:has(.register-wrap){
+  display:block!important;min-height:100vh;padding:28px 16px!important;
+  background:radial-gradient(ellipse at 15% 20%,#12365a 0%,transparent 43%),
+             radial-gradient(ellipse at 85% 80%,#123c4d 0%,transparent 43%),#07111f!important;
+  color:#eaf4ff;position:relative;overflow:hidden
+}
+.register-wrap{width:100%;max-width:510px;margin:0 auto;position:relative;z-index:1}
+.register-back{display:inline-block;color:#9db8d1;text-decoration:none;font-size:12px;margin:0 0 16px;transition:.2s}
+.register-back:hover{color:#5be5df;transform:translateX(-3px)}
+.register-card{padding:36px 40px;background:rgba(12,32,53,.88);border:1px solid rgba(70,210,255,.25);border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.45),0 0 35px rgba(0,195,255,.08);backdrop-filter:blur(20px);animation:register-in .65s ease}
+@keyframes register-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.register-logo{width:55px;height:55px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#21c6d7,#1765ff);color:white;font-size:29px;box-shadow:0 8px 25px #21c6d755}
+.register-kicker{margin-top:20px;font-size:10px;letter-spacing:1.8px;color:#58dfe5;font-weight:800}
+.register-card h1{font:800 28px Manrope;margin:9px 0 7px;color:#f2f8ff}
+.register-subtitle{font-size:13px;color:#91abc5;margin:0 0 21px;line-height:1.6}
+.register-card label{display:block;margin:14px 0 7px;font-size:12px;font-weight:700;color:#c8dced}
+.register-card input,.register-card select{width:100%;min-height:46px;padding:11px 13px;border-radius:9px;border:1px solid #244c6b;background:#102b49;color:#eaf4ff;font:13px 'DM Sans',sans-serif;outline:none;transition:.2s}
+.register-card input::placeholder{color:#7794b1}
+.register-card input:focus,.register-card select:focus{border-color:#32d5e5;box-shadow:0 0 0 3px #21c6d722;background:#123451}
+.register-card select option{background:#102b49;color:#fff}
+.password-field{display:flex;position:relative;align-items:center}
+.password-field input{padding-right:66px}
+.reveal{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#63dfe0;font-size:11px;font-weight:700;cursor:pointer;width:auto;padding:6px}
+.password-message{min-height:15px;color:#ffbd75;font-size:11px;margin:8px 0 0}
+.register-submit{width:100%;margin-top:14px;padding:14px 16px;border:0;border-radius:10px;background:linear-gradient(100deg,#087eea,#21c6d7);color:#fff;font-weight:800;font-size:13px;cursor:pointer;transition:.25s}
+.register-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px #00c8ff55}
+.register-submit span{float:right}
+.register-login{text-align:center;color:#9bb2c9;font-size:12px;margin-top:21px}
+.register-login a{color:#5ce0df;text-decoration:none;font-weight:700}
+.register-note{text-align:center;color:#7894ad;font-size:10px;margin:15px 0 0}
+@media(max-width:520px){.register-wrap{max-width:440px}.register-card{padding:28px 22px;border-radius:17px}.register-card h1{font-size:24px}}
